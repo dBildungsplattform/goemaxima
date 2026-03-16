@@ -95,6 +95,11 @@ RUN grep stackmaximaversion ${LIB}/stackmaxima.mac | grep -oP "\d+" >> /opt/maxi
            useradd -M "maxima-$i"; \
     done
 
+# Imagemick is not needed for the maxima server but contains a large amount of CVEs.
+RUN apt-get purge -y imagemagick imagemagick-7* && \
+    apt-get autoremove -y && \
+    rm -rf /var/lib/apt/lists/*
+
 RUN useradd -M "goemaxima-nobody"
 
 COPY --from=web /bin/web ${BIN}/goweb
